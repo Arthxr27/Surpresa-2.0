@@ -1,0 +1,132 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/Estilo.css"   />
+    <title>Feliz 3 Meses meu amorzinho! 💖</title>
+</head>
+<body>
+    <header>
+        <h1>💞 3 Meses ao lado da minha paixão 💞</h1>
+        <h2>Parabéns pra nós!! Meu amor!! Nosso próximo encontro está mais próximo 💏</h2>
+    </header>
+
+    <div class="gallery">
+        <img src="Imagens/IMAGENS/Imagem do WhatsApp de 2025-10-29 à(s) 18.51.06_7d1e7d7e.jpg" />
+        <img src="Imagens/IMAGENS/Captura de tela 2025-10-29 190151.png" />
+        <img src="Imagens/IMAGENS/Captura de tela 2025-10-29 185454.png" />
+    </div>
+
+    <div class="message">
+        <p>
+            Meu amor, aqui estamos nós, completando mais um mês juntos. Nem parece que já fazem três meses desde que fui embora daí.
+            Sinto sua falta todos os dias, minha paixão, e agora estou contando os dias para finalmente matarmos nossa saudade — de todas as formas 😈 (dando vários beijinhos, obviamente).<br><br>
+
+            Às vezes parece surreal como você se tornou extremamente importante no meu dia a dia, amor.
+            Você, sem dúvidas, faz o meu dia muito melhor, e mal posso esperar para ficarmos juntinhos para sempre 👫.<br><br>
+
+            Te amo muito, minha gata! Vou sempre estar ao seu lado.
+            Sei que sempre falo isso, mas é sempre bom demonstrar o quanto eu te amo, pra você não me esquecer.
+            Sendo bem honesto, falar com você é, sem dúvidas, a melhor parte do meu dia. Você me completa, e fico lisonjeado em ter uma mulher tão incrível ao meu lado.<br><br>
+            Tudo o que faço com você melhora o meu dia.<br><br>
+            O simples fato de estar com você já me faz bem. É incrível a conexão que temos, e por isso vou casar com você 👰, somos simplesmente almas gêmeas 👻👻.<br><br>
+            Tudo fica mais leve ao seu lado, meu amor. Simplesmente tudo.
+            É magnífico compartilhar momentos com você, quais quer que sejam. Eu te amo muito, meu amor, muito mesmo, e preciso de você na minha vida logo.<br><br>
+
+            E também porque sei que seu passado foi um pouco difícil em relação a relacionamentos,
+            então jamais quero que você se sinta mal ao meu lado. Sempre que eu tomar alguma atitude que não te agrade,
+            me diga imediatamente, pois quero ficar ao seu lado para todo o sempre, meu amor 💖.
+            Eu detestaria perder ou magoar a mulher da minha vida.<br><br>
+
+            Mais uma vez, ✨feliz 3 meses, meu amor! Te amoooo muitão, minha paixão.
+            Um beijão na sua bocona gostosa. Até já-já, meu amor ✨ (quando eu mandar isso, no caso).
+        </p>
+    </div>
+
+    <footer>
+        Do seu batatinha, para o amor da minha vida 💋💖
+    </footer>
+
+    <!-- Música de fundo -->
+    <audio id="musica" autoplay loop style="display:none">
+            <source src="Audio/ssstik.io_1761783973216.mp3" type="audio/mpeg" />
+        </audio>  
+
+    <script>
+        // Corações ao clicar nas imagens 💖
+        const imagens = document.querySelectorAll('.gallery img');
+
+        imagens.forEach(img => {
+            img.addEventListener('click', (e) => {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.textContent = '💖';
+
+                    const x = e.clientX + (Math.random() * 50 - 25);
+                    const y = e.clientY + (Math.random() * 50 - 25);
+
+                    heart.style.left = `${x}px`;
+                    heart.style.top = `${y}px`;
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = `${Math.random() * 20 + 16}px`;
+                    heart.style.opacity = Math.random() * 0.7 + 0.3;
+                    heart.style.pointerEvents = 'none';
+
+                    document.body.appendChild(heart);
+
+                    const moveX = (Math.random() - 0.5) * 200;
+                    const moveY = -window.innerHeight - 100;
+                    const duration = Math.random() * 2000 + 3000;
+
+                    heart.animate([
+                        { transform: `translate(0, 0) scale(1)`, opacity: 1 },
+                        { transform: `translate(${moveX}px, ${moveY}px) scale(1.8)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'ease-out',
+                        fill: 'forwards'
+                    });
+
+                    setTimeout(() => heart.remove(), duration);
+                }
+            });
+        });
+
+        // Tocar música automaticamente (ou mostrar botão se bloqueado)
+        window.addEventListener('load', () => {
+            const musica = document.getElementById('musica');
+            const playPromise = musica.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Se o autoplay for bloqueado
+                    const btn = document.createElement('button');
+                    btn.textContent = "🎵 Tocar música";
+                    btn.style.position = "fixed";
+                    btn.style.bottom = "20px";
+                    btn.style.right = "20px";
+                    btn.style.padding = "10px 20px";
+                    btn.style.background = "#ff69b4";
+                    btn.style.border = "none";
+                    btn.style.borderRadius = "8px";
+                    btn.style.color = "white";
+                    btn.style.cursor = "pointer";
+                    btn.style.fontSize = "16px";
+                    btn.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
+                    btn.style.transition = "opacity 0.8s ease";
+
+                    btn.addEventListener('click', () => {
+                        musica.play();
+                        btn.style.opacity = "0";
+                        setTimeout(() => btn.remove(), 800);
+                    });
+                    document.body.appendChild(btn);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
